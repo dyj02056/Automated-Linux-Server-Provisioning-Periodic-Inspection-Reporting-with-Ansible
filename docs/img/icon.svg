@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="서버 점검 아이콘">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#14213d"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+</defs>
+<rect width="160" height="160" rx="36" fill="url(#bg)"/>
+<rect x="3" y="3" width="154" height="154" rx="33" fill="none" stroke="#334155" stroke-width="2"/>
+<!-- 서버 랙 3단 -->
+<g fill="#111c33" stroke="url(#ac)" stroke-width="3">
+<rect x="34" y="30" width="92" height="24" rx="6"/>
+<rect x="34" y="60" width="92" height="24" rx="6"/>
+<rect x="34" y="90" width="92" height="24" rx="6"/>
+</g>
+<g fill="#2dd4bf"><circle cx="48" cy="42" r="4"/><circle cx="48" cy="72" r="4"/><circle cx="48" cy="102" r="4" fill="#fbbf24"/></g>
+<g stroke="#475569" stroke-width="3" stroke-linecap="round"><path d="M64 42h44"/><path d="M64 72h44"/><path d="M64 102h44"/></g>
+<!-- 점검 맥박선 -->
+<path d="M22 134h30l8-14 12 26 10-20 8 8h48" fill="none" stroke="url(#ac)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- 체크 배지 -->
+<circle cx="126" cy="38" r="17" fill="#10b981" stroke="#0b1220" stroke-width="4"/>
+<path d="M118 38l6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

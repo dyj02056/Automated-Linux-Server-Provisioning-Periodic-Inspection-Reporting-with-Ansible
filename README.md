@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🛠️ Rocky Linux 서버 자동 구축 · 정기점검 · 장애 RCA 랩
+<img src="docs/img/icon.svg" alt="서버 점검 아이콘" width="120" height="120">
+
+# Rocky Linux 서버 자동 구축 · 정기점검 · 장애 RCA 랩
 
 **Ansible로 3대를 똑같이 구축하고 → 매일 점검 리포트를 만들고 → 장애 10종을 일부러 터뜨려 원인을 분석한다**
 
