@@ -30,7 +30,7 @@ services:
       POSTGRES_DB: zabbix
     ports:
       - "${ZBX_SERVER_PORT:-10051}:10051"
-    networks: [zbx]
+    networks: [zbx, labnet]   # lab(web01/app01/db01) 에이전트 10050 접근용
 
   zabbix-web:
     image: zabbix/zabbix-web-nginx-pgsql:alpine-7.0-latest
@@ -52,4 +52,7 @@ volumes:
   zbx-pgdata:
 
 networks:
+  labnet:
+    name: labnet
+    external: true   # 먼저 `docker compose -f lab/docker-compose.yml up -d` 로 생성
   zbx:
