@@ -9,3 +9,4 @@ dist/
 *.retry
 .vagrant/
 .coverage
+.scratch/
