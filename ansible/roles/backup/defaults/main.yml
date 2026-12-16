@@ -1,0 +1,7 @@
+---
+backup_sources: ["/etc", "/home"]
+backup_dest: /data/backup
+backup_retention_days: 7
+backup_status_dir: /var/lib/backup
+backup_status_file: /var/lib/backup/status
+backup_schedule: "*-*-* 02:00:00"

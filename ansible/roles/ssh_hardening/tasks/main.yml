@@ -1,0 +1,25 @@
+---
+- name: 로그인 배너 배포
+  ansible.builtin.copy:
+    content: "{{ sshd_banner_text }}\n"
+    dest: /etc/issue.net
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: sshd_config 배포 (sshd -t 검증 후 적용)
+  ansible.builtin.template:
+    src: sshd_config.j2
+    dest: /etc/ssh/sshd_config
+    owner: root
+    group: root
+    mode: "0600"
+    backup: true
+    validate: /usr/sbin/sshd -t -f %s
+  notify: Reload sshd
+
+- name: sshd 서비스 활성화
+  ansible.builtin.service:
+    name: sshd
+    state: started
+    enabled: true

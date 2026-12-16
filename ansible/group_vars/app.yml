@@ -1,0 +1,3 @@
+---
+firewalld_services: [ssh]
+firewalld_ports: ["8080/tcp"]

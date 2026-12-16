@@ -1,0 +1,47 @@
+---
+- name: 백업 상태 디렉터리 생성 (zabbix가 읽을 수 있도록 755)
+  ansible.builtin.file:
+    path: "{{ backup_status_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: 백업 스크립트 배포
+  ansible.builtin.template:
+    src: backup.sh.j2
+    dest: /usr/local/sbin/lab-backup.sh
+    owner: root
+    group: root
+    mode: "0750"
+
+- name: 백업 저장 디렉터리 생성 (root 전용 0700, 아카이브에 민감 파일 포함)
+  ansible.builtin.file:
+    path: "{{ backup_dest }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+
+- name: systemd 서비스 배포
+  ansible.builtin.template:
+    src: backup.service.j2
+    dest: /etc/systemd/system/lab-backup.service
+    mode: "0644"
+  notify: Reload systemd
+
+- name: systemd 타이머 배포
+  ansible.builtin.template:
+    src: backup.timer.j2
+    dest: /etc/systemd/system/lab-backup.timer
+    mode: "0644"
+  notify: Reload systemd
+
+- name: 핸들러 즉시 실행 (daemon-reload)
+  ansible.builtin.meta: flush_handlers
+
+- name: 타이머 활성화
+  ansible.builtin.systemd:
+    name: lab-backup.timer
+    state: started
+    enabled: true

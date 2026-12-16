@@ -1,0 +1,5 @@
+---
+firewalld_services: [ssh]
+firewalld_ports: ["5432/tcp"]
+# DB는 백업 대상이 크므로 보관 기간을 늘린다
+backup_retention_days: 14

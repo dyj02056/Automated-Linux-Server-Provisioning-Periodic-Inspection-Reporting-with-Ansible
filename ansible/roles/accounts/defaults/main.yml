@@ -1,0 +1,14 @@
+---
+# 관리자/운영 계정 정의. 비밀번호는 잠금(키 인증 전용)
+accounts_admin_users:
+  - { name: sysadmin, comment: "시스템 관리자", ssh_key: "" }
+accounts_ops_users:
+  - { name: opsuser, comment: "운영 담당", ssh_key: "" }
+accounts_admin_group: wheel
+accounts_ops_group: ops
+# 비밀번호 에이징 (/etc/login.defs)
+accounts_pass_max_days: 90
+accounts_pass_min_days: 1
+accounts_pass_warn_age: 14
+# 와일드카드·페이저 금지: 인자를 고정해 `!sh` 탈출과 임의 옵션을 막는다
+accounts_ops_sudo_commands: "/usr/bin/systemctl --no-pager status sshd chronyd firewalld crond, /usr/bin/journalctl --no-pager -n 200 -u sshd, /usr/bin/journalctl --no-pager -n 200 -u chronyd"

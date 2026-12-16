@@ -1,0 +1,38 @@
+---
+- name: lvm2 설치
+  ansible.builtin.package:
+    name: lvm2
+    state: present
+
+- name: 볼륨 그룹 생성/확장 (PV 자동 초기화)
+  community.general.lvg:
+    vg: "{{ lvm_vg_name }}"
+    pvs: "{{ lvm_pv_devices }}"
+    state: present
+
+- name: 논리 볼륨 생성 / 크기 증설 (lvextend)
+  community.general.lvol:
+    vg: "{{ lvm_vg_name }}"
+    lv: "{{ lvm_lv_name }}"
+    size: "{{ lvm_lv_size }}"
+    resizefs: "{{ lvm_resize_fs }}"
+    state: present
+
+- name: 파일시스템 생성 (이미 있으면 유지)
+  community.general.filesystem:
+    fstype: "{{ lvm_fstype }}"
+    dev: "/dev/{{ lvm_vg_name }}/{{ lvm_lv_name }}"
+
+- name: 마운트 포인트 생성
+  ansible.builtin.file:
+    path: "{{ lvm_mount_point }}"
+    state: directory
+    mode: "0755"
+
+- name: 마운트 및 fstab 등록
+  ansible.posix.mount:
+    path: "{{ lvm_mount_point }}"
+    src: "/dev/{{ lvm_vg_name }}/{{ lvm_lv_name }}"
+    fstype: "{{ lvm_fstype }}"
+    opts: "{{ lvm_mount_opts }}"
+    state: mounted

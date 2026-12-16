@@ -1,0 +1,9 @@
+---
+# 기본 존: 명시 허용한 서비스 외 모두 차단 (drop)
+firewalld_default_zone: drop
+firewalld_services: [ssh]
+firewalld_ports: []
+# 랩 컨테이너 내부 통신용 (Zabbix agent 등) 허용 소스
+firewalld_trusted_sources: []
+# 모든 서버 공통: Zabbix agent 패시브 포트
+firewalld_base_ports: ["10050/tcp"]

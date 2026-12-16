@@ -1,0 +1,10 @@
+---
+# 랩: loop 디바이스를 PV로 사용 (실서버는 lvm_pv_devices에 실제 디스크 지정)
+lvm_pv_devices: ["/dev/loop10"]
+lvm_vg_name: vg_data
+lvm_lv_name: lv_data
+lvm_lv_size: "500m"      # lvextend 시 이 값을 키우면 증설 (예: 1g)
+lvm_resize_fs: true
+lvm_fstype: ext4
+lvm_mount_point: /data
+lvm_mount_opts: "defaults,noatime"

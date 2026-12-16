@@ -1,0 +1,23 @@
+---
+# 랩 인벤토리: Docker 컨테이너 3대를 localhost 포트포워딩으로 접속
+all:
+  vars:
+    ansible_user: ansible
+    ansible_host: 127.0.0.1
+    ansible_ssh_private_key_file: ~/.ssh/lab_ed25519
+  children:
+    web:
+      hosts:
+        web01:
+          ansible_port: 2201
+          server_role: web
+    app:
+      hosts:
+        app01:
+          ansible_port: 2202
+          server_role: app
+    db:
+      hosts:
+        db01:
+          ansible_port: 2203
+          server_role: db

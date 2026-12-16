@@ -1,0 +1,25 @@
+#!/bin/bash
+# {{ ansible_managed }}
+# tar 백업 + 보관 기간 정리 + Zabbix용 상태 파일 기록
+set -uo pipefail
+umask 077   # 백업에는 /etc/shadow, 호스트 키가 포함되므로 root 전용
+DEST="{{ backup_dest }}"
+STATUS="{{ backup_status_file }}"
+STAMP="$(date +%Y%m%d-%H%M%S)"
+ARCHIVE="${DEST}/$(hostname -s)-${STAMP}.tar.gz"
+
+write_status() {  # $1=OK|FAIL $2=message
+  printf '%s\n' "$1 $(date +%s) $2" > "${STATUS}.tmp" && mv "${STATUS}.tmp" "${STATUS}"
+}
+
+mkdir -p -m 0700 "${DEST}" && chmod 0700 "${DEST}" || { write_status FAIL "mkdir ${DEST} failed"; exit 1; }
+if tar -czf "${ARCHIVE}" {% for s in backup_sources %}{{ s }} {% endfor %}2>/dev/null; then
+  chmod 0600 "${ARCHIVE}"
+  find "${DEST}" -name '*.tar.gz' -type f -mtime +{{ backup_retention_days }} -delete
+  write_status OK "${ARCHIVE}"
+else
+  rc=$?
+  # tar rc=1 은 "읽는 중 파일 변경" 경고라 성공으로 간주하지 않고 FAIL 처리
+  write_status FAIL "tar exit ${rc}"
+  exit "${rc}"
+fi

@@ -1,0 +1,270 @@
+{
+  "run_id": "insp-2026-12-16",
+  "generated_at": "2026-12-16T03:00:00+09:00",
+  "servers": [
+    {
+      "host": "web01",
+      "role": "web",
+      "status": "CRIT",
+      "checks": [
+        {
+          "id": "DSK-001",
+          "category": "disk",
+          "name": "디스크 사용률 /",
+          "status": "OK",
+          "value": "41%",
+          "threshold": "WARN 80 / CRIT 90",
+          "detail": "/ used 41%"
+        },
+        {
+          "id": "DSK-002",
+          "category": "disk",
+          "name": "디스크 사용률 /data",
+          "status": "OK",
+          "value": "50%",
+          "threshold": "WARN 80 / CRIT 90",
+          "detail": "/data used 50%"
+        },
+        {
+          "id": "DSK-003",
+          "category": "disk",
+          "name": "디스크 사용률 /var/log",
+          "status": "CRIT",
+          "value": "91%",
+          "threshold": "WARN 80 / CRIT 90",
+          "detail": "/var/log used 91%"
+        },
+        {
+          "id": "SVC-001",
+          "category": "service",
+          "name": "서비스 sshd",
+          "status": "OK",
+          "value": "active",
+          "threshold": "active",
+          "detail": "systemctl is-active sshd"
+        },
+        {
+          "id": "SVC-002",
+          "category": "service",
+          "name": "서비스 chronyd",
+          "status": "OK",
+          "value": "active",
+          "threshold": "active",
+          "detail": "systemctl is-active chronyd"
+        },
+        {
+          "id": "SVC-003",
+          "category": "service",
+          "name": "서비스 firewalld",
+          "status": "OK",
+          "value": "active",
+          "threshold": "active",
+          "detail": "systemctl is-active firewalld"
+        },
+        {
+          "id": "SVC-004",
+          "category": "service",
+          "name": "서비스 crond",
+          "status": "OK",
+          "value": "active",
+          "threshold": "active",
+          "detail": "systemctl is-active crond"
+        },
+        {
+          "id": "LOG-001",
+          "category": "log",
+          "name": "SSH 인증 실패(누적)",
+          "status": "CRIT",
+          "value": "37건",
+          "threshold": "WARN 10 / CRIT 30",
+          "detail": "/var/log/secure Failed password"
+        },
+        {
+          "id": "LOG-002",
+          "category": "log",
+          "name": "시스템 오류 로그(24h)",
+          "status": "OK",
+          "value": "0건",
+          "threshold": "WARN 20 / CRIT 50",
+          "detail": "journalctl -p err"
+        }
+      ]
+    },
+    {
+      "host": "app01",
+      "role": "app",
+      "status": "OK",
+      "checks": [
+        {
+          "id": "DSK-001",
+          "category": "disk",
+          "name": "디스크 사용률 /",
+          "status": "OK",
+          "value": "42%",
+          "threshold": "WARN 80 / CRIT 90",
+          "detail": "/ used 42%"
+        },
+        {
+          "id": "DSK-002",
+          "category": "disk",
+          "name": "디스크 사용률 /data",
+          "status": "OK",
+          "value": "58%",
+          "threshold": "WARN 80 / CRIT 90",
+          "detail": "/data used 58%"
+        },
+        {
+          "id": "DSK-003",
+          "category": "disk",
+          "name": "디스크 사용률 /var/log",
+          "status": "OK",
+          "value": "40%",
+          "threshold": "WARN 80 / CRIT 90",
+          "detail": "/var/log used 40%"
+        },
+        {
+          "id": "SVC-001",
+          "category": "service",
+          "name": "서비스 sshd",
+          "status": "OK",
+          "value": "active",
+          "threshold": "active",
+          "detail": "systemctl is-active sshd"
+        },
+        {
+          "id": "SVC-002",
+          "category": "service",
+          "name": "서비스 chronyd",
+          "status": "OK",
+          "value": "active",
+          "threshold": "active",
+          "detail": "systemctl is-active chronyd"
+        },
+        {
+          "id": "SVC-003",
+          "category": "service",
+          "name": "서비스 firewalld",
+          "status": "OK",
+          "value": "active",
+          "threshold": "active",
+          "detail": "systemctl is-active firewalld"
+        },
+        {
+          "id": "SVC-004",
+          "category": "service",
+          "name": "서비스 crond",
+          "status": "OK",
+          "value": "active",
+          "threshold": "active",
+          "detail": "systemctl is-active crond"
+        },
+        {
+          "id": "LOG-001",
+          "category": "log",
+          "name": "SSH 인증 실패(누적)",
+          "status": "OK",
+          "value": "6건",
+          "threshold": "WARN 10 / CRIT 30",
+          "detail": "/var/log/secure Failed password"
+        },
+        {
+          "id": "LOG-002",
+          "category": "log",
+          "name": "시스템 오류 로그(24h)",
+          "status": "OK",
+          "value": "2건",
+          "threshold": "WARN 20 / CRIT 50",
+          "detail": "journalctl -p err"
+        }
+      ]
+    },
+    {
+      "host": "db01",
+      "role": "db",
+      "status": "WARN",
+      "checks": [
+        {
+          "id": "DSK-001",
+          "category": "disk",
+          "name": "디스크 사용률 /",
+          "status": "OK",
+          "value": "43%",
+          "threshold": "WARN 80 / CRIT 90",
+          "detail": "/ used 43%"
+        },
+        {
+          "id": "DSK-002",
+          "category": "disk",
+          "name": "디스크 사용률 /data",
+          "status": "WARN",
+          "value": "86%",
+          "threshold": "WARN 80 / CRIT 90",
+          "detail": "/data used 86%"
+        },
+        {
+          "id": "DSK-003",
+          "category": "disk",
+          "name": "디스크 사용률 /var/log",
+          "status": "OK",
+          "value": "37%",
+          "threshold": "WARN 80 / CRIT 90",
+          "detail": "/var/log used 37%"
+        },
+        {
+          "id": "SVC-001",
+          "category": "service",
+          "name": "서비스 sshd",
+          "status": "OK",
+          "value": "active",
+          "threshold": "active",
+          "detail": "systemctl is-active sshd"
+        },
+        {
+          "id": "SVC-002",
+          "category": "service",
+          "name": "서비스 chronyd",
+          "status": "OK",
+          "value": "active",
+          "threshold": "active",
+          "detail": "systemctl is-active chronyd"
+        },
+        {
+          "id": "SVC-003",
+          "category": "service",
+          "name": "서비스 firewalld",
+          "status": "OK",
+          "value": "active",
+          "threshold": "active",
+          "detail": "systemctl is-active firewalld"
+        },
+        {
+          "id": "SVC-004",
+          "category": "service",
+          "name": "서비스 crond",
+          "status": "OK",
+          "value": "active",
+          "threshold": "active",
+          "detail": "systemctl is-active crond"
+        },
+        {
+          "id": "LOG-001",
+          "category": "log",
+          "name": "SSH 인증 실패(누적)",
+          "status": "OK",
+          "value": "4건",
+          "threshold": "WARN 10 / CRIT 30",
+          "detail": "/var/log/secure Failed password"
+        },
+        {
+          "id": "LOG-002",
+          "category": "log",
+          "name": "시스템 오류 로그(24h)",
+          "status": "OK",
+          "value": "1건",
+          "threshold": "WARN 20 / CRIT 50",
+          "detail": "journalctl -p err"
+        }
+      ]
+    }
+  ]
+}

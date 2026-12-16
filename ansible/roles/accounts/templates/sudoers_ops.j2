@@ -1,0 +1,6 @@
+# {{ ansible_managed }}
+# 관리자: 전체 권한 (감사 로그 위해 로그 입출력 보존)
+%{{ accounts_admin_group }} ALL=(ALL) ALL
+# 운영: 상태 조회 명령만 비밀번호 없이 허용
+%{{ accounts_ops_group }} ALL=(root) NOPASSWD: {{ accounts_ops_sudo_commands }}
+Defaults:%{{ accounts_ops_group }} !requiretty

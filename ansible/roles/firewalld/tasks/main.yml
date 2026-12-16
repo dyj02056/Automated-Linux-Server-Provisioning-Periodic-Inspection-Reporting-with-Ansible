@@ -1,0 +1,45 @@
+---
+- name: firewalld 설치
+  ansible.builtin.package:
+    name: firewalld
+    state: present
+
+- name: firewalld 시작 및 활성화
+  ansible.builtin.service:
+    name: firewalld
+    state: started
+    enabled: true
+
+- name: 기본 존 설정
+  ansible.posix.firewalld:
+    zone: "{{ firewalld_default_zone }}"
+    state: enabled
+    permanent: true
+  notify: Set default zone
+
+- name: 역할별 서비스 허용
+  ansible.posix.firewalld:
+    zone: "{{ firewalld_default_zone }}"
+    service: "{{ item }}"
+    state: enabled
+    permanent: true
+    immediate: true
+  loop: "{{ firewalld_services }}"
+
+- name: 역할별 포트 허용
+  ansible.posix.firewalld:
+    zone: "{{ firewalld_default_zone }}"
+    port: "{{ item }}"
+    state: enabled
+    permanent: true
+    immediate: true
+  loop: "{{ firewalld_base_ports + firewalld_ports }}"
+
+- name: 신뢰 소스 허용
+  ansible.posix.firewalld:
+    zone: trusted
+    source: "{{ item }}"
+    state: enabled
+    permanent: true
+    immediate: true
+  loop: "{{ firewalld_trusted_sources }}"
