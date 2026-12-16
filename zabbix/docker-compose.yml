@@ -1,0 +1,55 @@
+# Zabbix 7.0 stack (PostgreSQL). Passwords come from .env (see .env.example).
+name: zabbix
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: ${ZBX_DB_PASSWORD:?set ZBX_DB_PASSWORD in .env}
+      POSTGRES_DB: zabbix
+    volumes:
+      - zbx-pgdata:/var/lib/postgresql/data
+    networks: [zbx]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zabbix -d zabbix"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  zabbix-server:
+    image: zabbix/zabbix-server-pgsql:alpine-7.0-latest
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_SERVER_HOST: postgres
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: ${ZBX_DB_PASSWORD:?set ZBX_DB_PASSWORD in .env}
+      POSTGRES_DB: zabbix
+    ports:
+      - "${ZBX_SERVER_PORT:-10051}:10051"
+    networks: [zbx]
+
+  zabbix-web:
+    image: zabbix/zabbix-web-nginx-pgsql:alpine-7.0-latest
+    restart: unless-stopped
+    depends_on:
+      - zabbix-server
+    environment:
+      ZBX_SERVER_HOST: zabbix-server
+      DB_SERVER_HOST: postgres
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: ${ZBX_DB_PASSWORD:?set ZBX_DB_PASSWORD in .env}
+      POSTGRES_DB: zabbix
+      PHP_TZ: ${TZ:-Asia/Seoul}
+    ports:
+      - "${ZBX_WEB_PORT:-8080}:8080"
+    networks: [zbx]
+
+volumes:
+  zbx-pgdata:
+
+networks:
+  zbx:

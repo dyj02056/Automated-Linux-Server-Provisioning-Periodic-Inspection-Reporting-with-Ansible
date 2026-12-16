@@ -1,0 +1,152 @@
+[
+  {
+    "id": "01",
+    "name": "Disk usage on /data > 90%",
+    "host": "web01",
+    "expression": "last(/web01/vfs.fs.size[/data,pused])>90",
+    "severity": 4,
+    "item_key": "vfs.fs.size[/data,pused]",
+    "item": {
+      "key": "vfs.fs.size[/data,pused]",
+      "name": "/data used %",
+      "type": 0,
+      "value_type": 0,
+      "delay": "1m"
+    }
+  },
+  {
+    "id": "02",
+    "name": "Inodes on /data < 10% free",
+    "host": "app01",
+    "expression": "last(/app01/vfs.fs.inode[/data,pfree])<10",
+    "severity": 4,
+    "item_key": "vfs.fs.inode[/data,pfree]",
+    "item": {
+      "key": "vfs.fs.inode[/data,pfree]",
+      "name": "/data free inodes %",
+      "type": 0,
+      "value_type": 0,
+      "delay": "1m"
+    }
+  },
+  {
+    "id": "03",
+    "name": "Available memory < 10%",
+    "host": "app01",
+    "expression": "last(/app01/vm.memory.size[pavailable])<10",
+    "severity": 4,
+    "item_key": "vm.memory.size[pavailable]",
+    "item": {
+      "key": "vm.memory.size[pavailable]",
+      "name": "Available memory %",
+      "type": 0,
+      "value_type": 0,
+      "delay": "1m"
+    }
+  },
+  {
+    "id": "04",
+    "name": "Service chronyd is down",
+    "host": "db01",
+    "expression": "last(/db01/proc.num[chronyd])=0",
+    "severity": 4,
+    "item_key": "proc.num[chronyd]",
+    "item": {
+      "key": "proc.num[chronyd]",
+      "name": "chronyd process count",
+      "type": 0,
+      "value_type": 3,
+      "delay": "1m"
+    }
+  },
+  {
+    "id": "05",
+    "name": "CPU utilization > 90% for 5m",
+    "host": "web01",
+    "expression": "avg(/web01/system.cpu.util,5m)>90",
+    "severity": 2,
+    "item_key": "system.cpu.util",
+    "item": {
+      "key": "system.cpu.util",
+      "name": "CPU utilization %",
+      "type": 0,
+      "value_type": 0,
+      "delay": "1m"
+    }
+  },
+  {
+    "id": "06",
+    "name": "Port 80 is not reachable",
+    "host": "web01",
+    "expression": "last(/web01/net.tcp.service[tcp,,80])=0",
+    "severity": 4,
+    "item_key": "net.tcp.service[tcp,,80]",
+    "item": {
+      "key": "net.tcp.service[tcp,,80]",
+      "name": "TCP 80 service check",
+      "type": 0,
+      "value_type": 3,
+      "delay": "1m"
+    }
+  },
+  {
+    "id": "07",
+    "name": "Time offset > 1s",
+    "host": "db01",
+    "expression": "abs(last(/db01/chrony.offset))>1",
+    "severity": 2,
+    "item_key": "chrony.offset",
+    "item": {
+      "key": "chrony.offset",
+      "name": "chrony offset (s)",
+      "type": 0,
+      "value_type": 0,
+      "delay": "1m"
+    }
+  },
+  {
+    "id": "08",
+    "name": "Log volume growth > 1GB/h",
+    "host": "app01",
+    "expression": "last(/app01/vfs.file.size[/var/log/app.log])-first(/app01/vfs.file.size[/var/log/app.log],1h)>1073741824",
+    "severity": 2,
+    "item_key": "vfs.file.size[/var/log/app.log]",
+    "item": {
+      "key": "vfs.file.size[/var/log/app.log]",
+      "name": "app.log size (bytes)",
+      "type": 0,
+      "value_type": 3,
+      "delay": "1m"
+    }
+  },
+  {
+    "id": "09",
+    "name": "SSH failed logins > 20 in 5m",
+    "host": "web01",
+    "expression": "sum(/web01/log.count[/var/log/secure,Failed password],5m)>20",
+    "severity": 4,
+    "item_key": "log.count[/var/log/secure,Failed password]",
+    "item": {
+      "key": "log.count[/var/log/secure,Failed password]",
+      "name": "SSH failed password count",
+      "type": 7,
+      "value_type": 3,
+      "delay": "1m"
+    }
+  },
+  {
+    "id": "10",
+    "name": "Backup status is failed",
+    "host": "db01",
+    "expression": "last(/db01/backup.status)=\"failed\"",
+    "severity": 4,
+    "item_key": "backup.status",
+    "item": {
+      "key": "backup.status",
+      "name": "Backup status",
+      "type": 0,
+      "value_type": 4,
+      "delay": "5m"
+    }
+  }
+]
