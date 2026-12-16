@@ -10,6 +10,8 @@
 ![Python](https://img.shields.io/badge/Python-stdlib_only-3776ab?logo=python&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Dashboard-Next.js-000?logo=nextdotjs)
 
+**🔗 라이브 대시보드: https://linux-provisioning-inspection-dashb.vercel.app**
+
 <img src="docs/img/dashboard-overview.png" alt="대시보드 Overview" width="860">
 
 </div>
