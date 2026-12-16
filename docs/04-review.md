@@ -82,3 +82,21 @@
 
 ## 판정
 **불통과(조건부).** 통과 기준은 CRITICAL/HIGH 0건이며 현재 HIGH 3건(H-1 sudoers pager 권한 상승, H-2 백업 아카이브 world-readable에 shadow/호스트 키 포함, H-3 privileged 컨테이너에서 `date -s`가 호스트 시계를 변경)이 남아 있다. 세 건 수정 후 재검토하면 통과 가능하며, MEDIUM은 M-1(포트 loopback 바인딩), M-5(컨테이너 가드), C-1(인증 실패 점검 기준)을 우선 처리할 것을 권고한다. CRITICAL(하드코딩 시크릿, 셸 인젝션 등)은 발견되지 않았다.
+
+
+---
+## 회차 2 (재검토 결과 반영) — 2026-12-16
+
+| 항목 | 조치 | 검증 |
+|---|---|---|
+| H-1 sudoers 페이저 탈출 | 와일드카드 제거, `--no-pager`와 대상 서비스 고정 (`accounts_ops_sudo_commands`) | `ansible/tests/test_security.py::test_ops_sudo_has_no_wildcard_and_forces_no_pager` |
+| H-2 백업 아카이브 world-readable | `umask 077`, 디렉터리 0700, 아카이브 `chmod 0600`, role에 0700 디렉터리 태스크 | `test_backup_archives_are_root_only` |
+| H-3 호스트 시계 변경 | `date -s` 제거, chronyd 중지 + `chrony.offset` 모의값 파일 방식으로 대체(런북에 명시) | `test_time_drift_never_changes_host_clock` |
+| M-1 SSH 포트 0.0.0.0 공개 | lab 포트를 `127.0.0.1`에 바인딩 | `test_lab_ports_bound_to_loopback` |
+| M-5 FAULT_LAB만으로 가드 | `/.dockerenv` 확인 추가(`FAULT_ALLOW_NON_CONTAINER=1`로만 우회) | faults 테스트 통과 |
+| C-1 로그 점검 | 이미지에 rsyslog 추가, 항목명을 `SSH 인증 실패(누적)`으로 정정 | inspector 테스트 통과 |
+| 샘플 데이터 미표기·샘플 리포트 미연결 | Inspections 페이지에 샘플 안내와 `sample-report.html` 링크 | Playwright E2E |
+
+**미조치(수용)**: 나머지 MEDIUM/LOW(10050 포트 소스 제한, Zabbix agent RPM GPG 검사, Zabbix 기본 Admin 비밀번호 안내 등)는 랩 전용 범위로 `docs/07-wrapup.md`의 남은 과제에 기록.
+
+**재판정: CRITICAL 0 / HIGH 0 → 통과** (반복 횟수 1회)
