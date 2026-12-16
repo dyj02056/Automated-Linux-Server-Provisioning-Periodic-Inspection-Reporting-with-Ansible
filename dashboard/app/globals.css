@@ -159,9 +159,6 @@ table.checks { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
 .step-body h3 { color: var(--accent); margin-bottom: 6px; }
 .step-body p { margin: 0; font-size: 0.9rem; }
 
-.timeline { width: 100%; height: auto; max-width: 720px; }
-.tl-t { font: 700 12px var(--mono); fill: var(--text); }
-.tl-l { font: 500 12px var(--sans); fill: var(--muted); }
 .code { margin: 6px 0 14px; background: #060a0e; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; color: var(--accent); font-size: 0.85rem; }
 .panel p { margin: 0 0 8px; }
 
@@ -193,3 +190,35 @@ table.checks { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
 
 .sample-note{margin:.6rem 0 0;font-size:.9rem;color:var(--muted,#94a3b8)}
 .sample-note a{color:#2dd4bf;text-decoration:underline}
+
+/* 타임라인: SVG 라벨 겹침을 피하려 HTML 레이아웃 사용 */
+.tl-bar { display: flex; gap: 4px; margin: 14px 0 18px; }
+.tl-seg { min-width: 96px; padding: 8px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; color: #04131a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-seg-detect { background: var(--accent); flex-basis: 0; }
+.tl-seg-fix { background: var(--warn); flex-basis: 0; }
+.tl-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tl-list li { display: grid; gap: 2px; padding: 10px 12px 10px 14px; border: 1px solid var(--line); border-left: 4px solid var(--tone); border-radius: 8px; background: var(--panel); }
+.tl-list b { font-size: 0.95rem; }
+.tl-list li > span:last-child { color: var(--muted); font-size: 0.85rem; overflow-wrap: anywhere; }
+.tl-dot { display: none; }
+@media (max-width: 640px) { .tl-list { grid-template-columns: 1fr; } .tl-seg { min-width: 0; white-space: normal; } }
+/* 모바일 가로 넘침 방지 */
+main { min-width: 0; }
+@media (max-width: 860px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .nav { width: 100%; }
+  .nav-link { flex: 1 1 0; text-align: center; }
+}
+.select-wrap { flex-wrap: wrap; max-width: 100%; }
+.select-wrap select { max-width: 100%; min-width: 0; text-overflow: ellipsis; }
+.grid-2 > *, .grid-3 > * { min-width: 0; }
+.panel .mono { overflow-wrap: anywhere; }
+.code { max-width: 100%; }
+.tl-seg { word-break: keep-all; }
+/* 점검 표: 좁은 화면에서는 칸을 줄이지 않고 표 영역을 가로 스크롤 */
+table.checks { min-width: 680px; }
+.checks td.mono, .checks th { white-space: nowrap; }
+.checks td:nth-child(3) { min-width: 180px; }
+/* 모바일: 추이 차트는 글자 크기를 유지하고 가로 스크롤 */
+.trend { overflow-x: auto; }
+@media (max-width: 640px) { .trend svg { min-width: 560px; } }

@@ -8,7 +8,8 @@
     "start": "next start",
     "test": "vitest run",
     "e2e": "playwright test",
-    "shots": "playwright test e2e/screenshots.shot.ts"
+    "shots": "playwright test e2e/screenshots.shot.ts",
+    "scan:overlap": "node e2e/overlap-scan.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",

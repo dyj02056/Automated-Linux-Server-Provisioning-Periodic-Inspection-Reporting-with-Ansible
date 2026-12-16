@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Stepper } from "@/components/Stepper";
 import { StatusChip } from "@/components/StatusChip";
 import { getIncident, loadIncidents } from "@/lib/data";
-import { repoFile } from "@/lib/ui";
+import { breakable, repoFile } from "@/lib/ui";
 
 export function generateStaticParams() {
   return loadIncidents().map((i) => ({ slug: i.slug }));
@@ -20,7 +20,6 @@ export default async function IncidentDetail({ params }: { params: Promise<{ slu
   const i = getIncident(slug);
   if (!i) notFound();
   const total = i.mttd_min + i.mttr_min;
-  const pct = (m: number) => (m / total) * 100;
   const events = [
     { t: 0, label: "장애 발생 (inject)", tone: "var(--crit)" },
     { t: i.mttd_min, label: "Zabbix 탐지·알림", tone: "var(--warn)" },
@@ -35,7 +34,7 @@ export default async function IncidentDetail({ params }: { params: Promise<{ slu
           <h1>{i.title}</h1>
           <StatusChip status={i.severity} />
         </div>
-        <p className="mono muted">대상 {i.target} · 트리거 “{i.trigger}” · 아이템 {i.zabbix_item}</p>
+        <p className="mono muted">대상 {i.target} · 트리거 “{i.trigger}” · 아이템 {breakable(i.zabbix_item)}</p>
       </header>
 
       <section className="panel" aria-labelledby="step-h">
@@ -52,22 +51,23 @@ export default async function IncidentDetail({ params }: { params: Promise<{ slu
 
       <section className="panel" aria-labelledby="tl-h">
         <h2 id="tl-h">타임라인 <small className="muted">MTTD {i.mttd_min}분 · MTTR {i.mttr_min}분</small></h2>
-        <svg viewBox="0 0 600 90" role="img" aria-label={`발생 0분, 탐지 ${i.mttd_min}분, 복구 ${total}분`} className="timeline">
-          <line x1="20" y1="40" x2="580" y2="40" stroke="var(--line)" strokeWidth="4" strokeLinecap="round" />
-          <line x1="20" y1="40" x2={20 + pct(i.mttd_min) * 5.6} y2="40" stroke="var(--accent)" strokeWidth="4" strokeLinecap="round" />
-          <line x1={20 + pct(i.mttd_min) * 5.6} y1="40" x2="580" y2="40" stroke="var(--warn)" strokeWidth="4" strokeLinecap="round" />
-          {events.map((e, n) => {
-            const x = 20 + pct(e.t) * 5.6;
-            const anchor = n === 0 ? "start" : n === 2 ? "end" : "middle";
-            return (
-              <g key={e.label}>
-                <circle cx={x} cy="40" r="8" fill="var(--bg)" stroke={e.tone} strokeWidth="3" />
-                <text x={x} y="20" textAnchor={anchor} className="tl-t">T+{e.t}분</text>
-                <text x={x} y="72" textAnchor={anchor} className="tl-l">{e.label}</text>
-              </g>
-            );
-          })}
-        </svg>
+        <div
+          className="tl-bar"
+          role="img"
+          aria-label={`발생 0분, 탐지 ${i.mttd_min}분, 복구 ${total}분`}
+        >
+          <span className="tl-seg tl-seg-detect" style={{ flexGrow: i.mttd_min }}>탐지 {i.mttd_min}분</span>
+          <span className="tl-seg tl-seg-fix" style={{ flexGrow: i.mttr_min }}>복구 {i.mttr_min}분</span>
+        </div>
+        <ol className="tl-list">
+          {events.map((e) => (
+            <li key={e.label} style={{ ["--tone" as string]: e.tone }}>
+              <span className="tl-dot" aria-hidden="true" />
+              <b className="mono">T+{e.t}분</b>
+              <span>{e.label}</span>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="grid-2" aria-label="실행 자료">
@@ -80,7 +80,7 @@ export default async function IncidentDetail({ params }: { params: Promise<{ slu
         </div>
         <div className="panel">
           <h2>런북</h2>
-          <p className="mono">{i.runbook}</p>
+          <p className="mono">{breakable(i.runbook)}</p>
           <a className="btn" href={repoFile(i.runbook)} target="_blank" rel="noreferrer">
             런북 열기 <span className="sr-only">(새 창)</span>↗
           </a>

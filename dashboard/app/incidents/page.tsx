@@ -2,6 +2,7 @@ import Link from "next/link";
 import { StatusChip } from "@/components/StatusChip";
 import { incidentStats } from "@/lib/aggregate";
 import { loadIncidents } from "@/lib/data";
+import { breakable } from "@/lib/ui";
 
 export const metadata = { title: "장애 RCA — Watchtek Ops Console" };
 
@@ -24,7 +25,7 @@ export default function IncidentsPage() {
                 <StatusChip status={i.severity} />
               </div>
               <h2>{i.title}</h2>
-              <p className="mono muted">{i.target} · {i.zabbix_item}</p>
+              <p className="mono muted">{i.target} · {breakable(i.zabbix_item)}</p>
               <dl className="bars">
                 <div>
                   <dt>MTTD</dt>

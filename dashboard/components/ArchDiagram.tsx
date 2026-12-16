@@ -39,17 +39,17 @@ export function ArchDiagram({ servers }: { servers: ServerResult[] }) {
 
       {/* 제어/감시 */}
       <g>
-        <rect x="190" y="14" width="200" height="48" rx="8" className="arch-ext" />
-        <text x="290" y="35" textAnchor="middle" className="arch-lbl">Ansible 컨트롤러</text>
-        <text x="290" y="52" textAnchor="middle" className="arch-sub">roles 8종 · 멱등 구축</text>
-        <rect x="560" y="14" width="200" height="48" rx="8" className="arch-ext" />
-        <text x="660" y="35" textAnchor="middle" className="arch-lbl">Zabbix 7.0</text>
-        <text x="660" y="52" textAnchor="middle" className="arch-sub">agent · 트리거 10종</text>
+        <rect x="190" y="10" width="200" height="58" rx="8" className="arch-ext" />
+        <text x="290" y="32" textAnchor="middle" className="arch-lbl">Ansible 컨트롤러</text>
+        <text x="290" y="56" textAnchor="middle" className="arch-sub">roles 8종 · 멱등 구축</text>
+        <rect x="560" y="10" width="200" height="58" rx="8" className="arch-ext" />
+        <text x="660" y="32" textAnchor="middle" className="arch-lbl">Zabbix 7.0</text>
+        <text x="660" y="56" textAnchor="middle" className="arch-sub">agent · 트리거 10종</text>
       </g>
       {(["web", "app", "db"] as const).map((r) => (
         <g key={r}>
-          <line x1="290" y1="62" x2={POS[r].x + 56} y2={POS[r].y - 6} stroke="var(--accent)" strokeWidth="1.2" strokeDasharray="5 4" opacity="0.7" />
-          <line x1="660" y1="62" x2={POS[r].x + 56} y2={POS[r].y - 6} stroke="var(--warn)" strokeWidth="1.2" strokeDasharray="2 4" opacity="0.7" />
+          <line x1="290" y1="68" x2={POS[r].x + 56} y2={POS[r].y - 6} stroke="var(--accent)" strokeWidth="1.2" strokeDasharray="5 4" opacity="0.7" />
+          <line x1="660" y1="68" x2={POS[r].x + 56} y2={POS[r].y - 6} stroke="var(--warn)" strokeWidth="1.2" strokeDasharray="2 4" opacity="0.7" />
         </g>
       ))}
 

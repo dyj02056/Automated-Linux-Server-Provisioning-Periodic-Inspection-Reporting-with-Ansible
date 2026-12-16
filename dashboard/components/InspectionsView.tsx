@@ -32,7 +32,7 @@ export function InspectionsView({ runs }: { runs: Inspection[] }) {
           </div>
         </div>
         <p className="muted mono">
-          {run.run_id} · {run.generated_at} · 전체 점수 {healthScore(run)}
+          {run.run_id} · {formatDate(run.generated_at)} · 전체 점수 {healthScore(run)}
         </p>
       </section>
 
