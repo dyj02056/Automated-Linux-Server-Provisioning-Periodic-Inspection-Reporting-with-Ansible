@@ -1,0 +1,59 @@
+# Rocky Linux 9 systemd 컨테이너 3대 (web01/app01/db01). 각 컨테이너는 loop 기반 LVM /data 를 가진다.
+# 주의: privileged + cgroup 마운트 필요. 자세한 한계는 README-lab.md 참고.
+x-rocky: &rocky
+  build:
+    context: ./images/rocky-systemd
+  image: lab/rocky-systemd:9
+  privileged: true
+  cgroup: host
+  restart: unless-stopped
+  tmpfs:
+    - /run
+    - /tmp
+  environment:
+    ANSIBLE_PUBKEY: "${ANSIBLE_PUBKEY:-}"
+  networks:
+    - labnet
+
+services:
+  web01:
+    <<: *rocky
+    hostname: web01
+    container_name: web01
+    ports:
+      - "2201:22"
+      - "8081:80"
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+      - web01-disk:/var/lib/labdisk
+
+  app01:
+    <<: *rocky
+    hostname: app01
+    container_name: app01
+    ports:
+      - "2202:22"
+      - "8082:8080"
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+      - app01-disk:/var/lib/labdisk
+
+  db01:
+    <<: *rocky
+    hostname: db01
+    container_name: db01
+    ports:
+      - "2203:22"
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+      - db01-disk:/var/lib/labdisk
+
+networks:
+  labnet:
+    name: labnet   # Zabbix 스택(Task 5)과 공유할 수 있도록 고정 이름
+    driver: bridge
+
+volumes:
+  web01-disk:
+  app01-disk:
+  db01-disk:
