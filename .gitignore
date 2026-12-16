@@ -1,0 +1,10 @@
+.worktrees/
+.superpowers/
+.env
+__pycache__/
+node_modules/
+dist/
+.next/
+.vercel/
+*.retry
+.vagrant/
