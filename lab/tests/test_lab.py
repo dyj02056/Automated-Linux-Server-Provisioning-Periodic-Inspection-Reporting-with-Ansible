@@ -1,5 +1,6 @@
 import os
 import unittest
+from pathlib import Path
 
 try:
     import yaml
@@ -46,3 +47,9 @@ class LabTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FaultsMount(unittest.TestCase):
+    def test_faults_mounted_readonly_on_every_node(self):
+        text = (Path(__file__).resolve().parent.parent / "docker-compose.yml").read_text(encoding="utf-8")
+        self.assertEqual(text.count("../faults:/opt/faults:ro"), 3)

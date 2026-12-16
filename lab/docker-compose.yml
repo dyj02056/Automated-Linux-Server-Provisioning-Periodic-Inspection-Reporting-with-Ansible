@@ -26,6 +26,7 @@ services:
     volumes:
       - /sys/fs/cgroup:/sys/fs/cgroup:rw
       - web01-disk:/var/lib/labdisk
+      - ../faults:/opt/faults:ro
 
   app01:
     <<: *rocky
@@ -37,6 +38,7 @@ services:
     volumes:
       - /sys/fs/cgroup:/sys/fs/cgroup:rw
       - app01-disk:/var/lib/labdisk
+      - ../faults:/opt/faults:ro
 
   db01:
     <<: *rocky
@@ -47,6 +49,7 @@ services:
     volumes:
       - /sys/fs/cgroup:/sys/fs/cgroup:rw
       - db01-disk:/var/lib/labdisk
+      - ../faults:/opt/faults:ro
 
 networks:
   labnet:
