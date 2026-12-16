@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" font-family="Segoe UI, Malgun Gothic, sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#64748b"/></marker></defs>
+<rect width="960" height="260" rx="16" fill="#0b1220"/>
+<text x="28" y="38" fill="#e2e8f0" font-size="20" font-weight="700">장애 대응 4단계 사이클 (RCA 런북)</text>
+<g font-size="14" fill="#e2e8f0">
+<rect x="28" y="70" width="190" height="130" rx="14" fill="#14213d" stroke="#f87171"/><text x="48" y="102" font-weight="700">장애 주입</text><text x="48" y="126" fill="#94a3b8" font-size="12">inject.sh (디스크 풀 등)</text><text x="48" y="146" fill="#94a3b8" font-size="12">10종 재현</text>
+<rect x="258" y="70" width="190" height="130" rx="14" fill="#14213d" stroke="#fbbf24"/><text x="278" y="102" font-weight="700">① 탐지</text><text x="278" y="126" fill="#94a3b8" font-size="12">Zabbix 트리거 · 알림</text><text x="278" y="146" fill="#94a3b8" font-size="12">MTTD 측정</text>
+<rect x="488" y="70" width="190" height="130" rx="14" fill="#14213d" stroke="#22d3ee"/><text x="508" y="102" font-weight="700">② 원인 분석 → ③ 조치</text><text x="508" y="126" fill="#94a3b8" font-size="12">진단 명령 · 근본 원인</text><text x="508" y="146" fill="#94a3b8" font-size="12">recover.sh · MTTR 측정</text>
+<rect x="718" y="70" width="214" height="130" rx="14" fill="#14213d" stroke="#34d399"/><text x="738" y="102" font-weight="700">④ 재발 방지</text><text x="738" y="126" fill="#94a3b8" font-size="12">Ansible role/임계값 개선</text><text x="738" y="146" fill="#94a3b8" font-size="12">트리거 추가 · 런북 갱신</text></g>
+<g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M218 135 H258"/><path d="M448 135 H488"/><path d="M678 135 H718"/></g>
+<path d="M825 200 V235 H123 V200" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#a)"/>
+<text x="400" y="228" fill="#94a3b8" font-size="12">개선된 설정으로 다음 점검 주기에 반영</text>
+</svg>

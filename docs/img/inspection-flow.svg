@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" font-family="Segoe UI, Malgun Gothic, sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#64748b"/></marker></defs>
+<rect width="960" height="220" rx="16" fill="#0b1220"/>
+<text x="28" y="38" fill="#e2e8f0" font-size="20" font-weight="700">예방점검 흐름 (정기 점검 → 리포트)</text>
+<g font-size="14" fill="#e2e8f0">
+<rect x="28" y="70" width="150" height="90" rx="12" fill="#14213d" stroke="#22d3ee"/><text x="48" y="100" font-weight="700">1. 스케줄</text><text x="48" y="124" fill="#94a3b8" font-size="12">systemd timer</text><text x="48" y="142" fill="#94a3b8" font-size="12">매일 03:00</text>
+<rect x="218" y="70" width="170" height="90" rx="12" fill="#14213d" stroke="#a78bfa"/><text x="238" y="100" font-weight="700">2. 점검</text><text x="238" y="124" fill="#94a3b8" font-size="12">디스크 · 서비스 · 로그</text><text x="238" y="142" fill="#94a3b8" font-size="12">임계값 판정</text>
+<rect x="428" y="70" width="150" height="90" rx="12" fill="#14213d" stroke="#f59e0b"/><text x="448" y="100" font-weight="700">3. JSON</text><text x="448" y="124" fill="#94a3b8" font-size="12">OK / WARN / CRIT</text><text x="448" y="142" fill="#94a3b8" font-size="12">서버별 결과</text>
+<rect x="618" y="70" width="150" height="90" rx="12" fill="#14213d" stroke="#34d399"/><text x="638" y="100" font-weight="700">4. HTML</text><text x="638" y="124" fill="#94a3b8" font-size="12">요약 카드·게이지</text><text x="638" y="142" fill="#94a3b8" font-size="12">추이 비교</text>
+<rect x="808" y="70" width="128" height="90" rx="12" fill="#14213d" stroke="#f472b6"/><text x="828" y="100" font-weight="700">5. 조치</text><text x="828" y="124" fill="#94a3b8" font-size="12">WARN/CRIT</text><text x="828" y="142" fill="#94a3b8" font-size="12">런북 연결</text></g>
+<g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M178 115 H218"/><path d="M388 115 H428"/><path d="M578 115 H618"/><path d="M768 115 H808"/></g>
+</svg>

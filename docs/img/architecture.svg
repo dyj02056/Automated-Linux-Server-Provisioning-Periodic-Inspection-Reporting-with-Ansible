@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Segoe UI, Malgun Gothic, sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#64748b"/></marker></defs>
+<rect width="960" height="520" rx="16" fill="#0b1220"/>
+<text x="32" y="44" fill="#e2e8f0" font-size="22" font-weight="700">전체 아키텍처 · Build → Inspect → Break → Analyze</text>
+<g fill="#111c33" stroke="#334155"><rect x="32" y="76" width="200" height="120" rx="12"/><rect x="32" y="232" width="200" height="120" rx="12"/><rect x="32" y="388" width="200" height="96" rx="12"/></g>
+<g fill="#e2e8f0" font-size="15"><text x="52" y="108" font-weight="700">Ansible</text><text x="52" y="132" fill="#94a3b8" font-size="13">accounts · ssh_hardening</text><text x="52" y="152" fill="#94a3b8" font-size="13">firewalld · chrony · lvm</text><text x="52" y="172" fill="#94a3b8" font-size="13">backup · inspection · agent</text>
+<text x="52" y="264" font-weight="700">inspector (Python)</text><text x="52" y="288" fill="#94a3b8" font-size="13">디스크 · 서비스 · 로그 점검</text><text x="52" y="308" fill="#94a3b8" font-size="13">JSON → HTML 리포트</text>
+<text x="52" y="420" font-weight="700">faults/ + runbooks/</text><text x="52" y="444" fill="#94a3b8" font-size="13">장애 10종 inject/recover</text><text x="52" y="464" fill="#94a3b8" font-size="13">탐지→분석→조치→재발방지</text></g>
+<rect x="300" y="76" width="380" height="408" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-dasharray="6 5"/>
+<text x="320" y="104" fill="#38bdf8" font-size="14" font-weight="700">Docker Compose · Rocky Linux 9 (systemd, privileged)</text>
+<g font-size="15"><rect x="330" y="124" width="320" height="86" rx="10" fill="#14213d" stroke="#22d3ee"/><text x="350" y="154" fill="#e2e8f0" font-weight="700">web01</text><text x="350" y="178" fill="#94a3b8" font-size="13">sshd · firewalld · chronyd · /data (LVM)</text><text x="350" y="196" fill="#94a3b8" font-size="13">zabbix-agent2 · backup.timer</text>
+<rect x="330" y="224" width="320" height="86" rx="10" fill="#14213d" stroke="#a78bfa"/><text x="350" y="254" fill="#e2e8f0" font-weight="700">app01</text><text x="350" y="278" fill="#94a3b8" font-size="13">sshd · firewalld · chronyd · /data (LVM)</text><text x="350" y="296" fill="#94a3b8" font-size="13">zabbix-agent2 · backup.timer</text>
+<rect x="330" y="324" width="320" height="86" rx="10" fill="#14213d" stroke="#f59e0b"/><text x="350" y="354" fill="#e2e8f0" font-weight="700">db01</text><text x="350" y="378" fill="#94a3b8" font-size="13">sshd · firewalld · chronyd · /data (LVM)</text><text x="350" y="396" fill="#94a3b8" font-size="13">zabbix-agent2 · backup.timer</text>
+<rect x="330" y="426" width="320" height="42" rx="10" fill="#1e293b" stroke="#475569"/><text x="350" y="452" fill="#cbd5e1" font-size="13">Zabbix 7.0 LTS · server + web + PostgreSQL</text></g>
+<g fill="#111c33" stroke="#334155"><rect x="748" y="76" width="180" height="120" rx="12"/><rect x="748" y="232" width="180" height="120" rx="12"/></g>
+<g fill="#e2e8f0" font-size="15"><text x="768" y="108" font-weight="700">HTML 리포트</text><text x="768" y="132" fill="#94a3b8" font-size="13">점검 이력 · 상태 요약</text>
+<text x="768" y="264" font-weight="700">Next.js 대시보드</text><text x="768" y="288" fill="#94a3b8" font-size="13">Vercel 배포</text><text x="768" y="308" fill="#94a3b8" font-size="13">Overview · Inspections</text><text x="768" y="328" fill="#94a3b8" font-size="13">Incidents</text></g>
+<g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M232 136 H300"/><path d="M232 292 H300"/><path d="M232 436 H300"/><path d="M680 136 H748"/><path d="M680 292 H748"/></g>
+</svg>
