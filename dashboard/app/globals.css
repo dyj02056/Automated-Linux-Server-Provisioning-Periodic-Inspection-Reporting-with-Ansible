@@ -190,3 +190,6 @@ table.checks { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
   .step-mark { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.sample-note{margin:.6rem 0 0;font-size:.9rem;color:var(--muted,#94a3b8)}
+.sample-note a{color:#2dd4bf;text-decoration:underline}

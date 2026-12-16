@@ -1,0 +1,339 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for components/ArchDiagram.tsx</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../prettify.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../theme.js"></script>
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
+        <h1><a href="../index.html">All files</a> / <a href="index.html">components</a> ArchDiagram.tsx</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>0/13</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/2</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/5</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>0/11</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line low'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import type { ServerResult, Status } from "@/lib/types";
+import { scoreOf, STATUS_LABEL } from "@/lib/aggregate";
+import { STATUS_COLOR } from "@/lib/ui";
+&nbsp;
+const POS: Record&lt;string, { x: number; y: number }&gt; = <span class="cstat-no" title="statement not covered" >{</span>
+  web: { x: 250, y: 150 },
+  app: { x: 470, y: 150 },
+  db: { x: 690, y: 150 },
+};
+const DESC: Record&lt;string, string&gt; = <span class="cstat-no" title="statement not covered" >{ web: "Nginx / Web", app: "App", db: "MariaDB / DB" };</span>
+const GLYPH: Record&lt;Status, string&gt; = <span class="cstat-no" title="statement not covered" >{ OK: "●", WARN: "▲", CRIT: "◆" };</span>
+&nbsp;
+/** 3대 서버 구성도. 노드 색은 최신 점검 상태를 반영한다. */
+export function <span class="fstat-no" title="function not covered" >ArchDiagram(</span>{ servers }: { servers: ServerResult[] }) {
+  const by = <span class="cstat-no" title="statement not covered" >Object.fromEntries(servers.<span class="fstat-no" title="function not covered" >map((s</span>) =&gt; <span class="cstat-no" title="statement not covered" >[s.role, s])</span>);</span>
+<span class="cstat-no" title="statement not covered" >  return (</span>
+    &lt;svg viewBox="0 0 900 340" role="img" aria-labelledby="arch-t arch-d" className="arch"&gt;
+      &lt;title id="arch-t"&gt;3대 서버 아키텍처&lt;/title&gt;
+      &lt;desc id="arch-d"&gt;
+        {servers.<span class="fstat-no" title="function not covered" >map((s</span>) =&gt; <span class="cstat-no" title="statement not covered" >`${s.host} ${STATUS_LABEL[s.status]}`)</span>.join(", ")}. Ansible이 3대를 구성하고 Zabbix가 감시한다.
+      &lt;/desc&gt;
+      &lt;defs&gt;
+        &lt;marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"&gt;
+          &lt;path d="M0 0 L10 5 L0 10 z" fill="var(--muted)" /&gt;
+        &lt;/marker&gt;
+      &lt;/defs&gt;
+&nbsp;
+      {/* 외부 */}
+      &lt;g&gt;
+        &lt;rect x="20" y="124" width="100" height="52" rx="8" className="arch-ext" /&gt;
+        &lt;text x="70" y="154" textAnchor="middle" className="arch-lbl"&gt;Client&lt;/text&gt;
+      &lt;/g&gt;
+      &lt;line x1="120" y1="150" x2={POS.web.x - 8} y2="150" stroke="var(--muted)" strokeWidth="1.5" markerEnd="url(#arr)" /&gt;
+      &lt;line x1={POS.web.x + 112} y1="150" x2={POS.app.x - 8} y2="150" stroke="var(--muted)" strokeWidth="1.5" markerEnd="url(#arr)" /&gt;
+      &lt;line x1={POS.app.x + 112} y1="150" x2={POS.db.x - 8} y2="150" stroke="var(--muted)" strokeWidth="1.5" markerEnd="url(#arr)" /&gt;
+      &lt;text x="150" y="140" className="arch-sub"&gt;HTTP&lt;/text&gt;
+      &lt;text x="372" y="140" className="arch-sub"&gt;proxy&lt;/text&gt;
+      &lt;text x="592" y="140" className="arch-sub"&gt;SQL&lt;/text&gt;
+&nbsp;
+      {/* 제어/감시 */}
+      &lt;g&gt;
+        &lt;rect x="190" y="14" width="200" height="48" rx="8" className="arch-ext" /&gt;
+        &lt;text x="290" y="35" textAnchor="middle" className="arch-lbl"&gt;Ansible 컨트롤러&lt;/text&gt;
+        &lt;text x="290" y="52" textAnchor="middle" className="arch-sub"&gt;roles 8종 · 멱등 구축&lt;/text&gt;
+        &lt;rect x="560" y="14" width="200" height="48" rx="8" className="arch-ext" /&gt;
+        &lt;text x="660" y="35" textAnchor="middle" className="arch-lbl"&gt;Zabbix 7.0&lt;/text&gt;
+        &lt;text x="660" y="52" textAnchor="middle" className="arch-sub"&gt;agent · 트리거 10종&lt;/text&gt;
+      &lt;/g&gt;
+      {(["web", "app", "db"] as const).<span class="fstat-no" title="function not covered" >map((r</span>) =&gt; (
+<span class="cstat-no" title="statement not covered" >        &lt;g key={r}&gt;</span>
+          &lt;line x1="290" y1="62" x2={POS[r].x + 56} y2={POS[r].y - 6} stroke="var(--accent)" strokeWidth="1.2" strokeDasharray="5 4" opacity="0.7" /&gt;
+          &lt;line x1="660" y1="62" x2={POS[r].x + 56} y2={POS[r].y - 6} stroke="var(--warn)" strokeWidth="1.2" strokeDasharray="2 4" opacity="0.7" /&gt;
+        &lt;/g&gt;
+      ))}
+&nbsp;
+      {/* 서버 노드 */}
+      {(["web", "app", "db"] as const).<span class="fstat-no" title="function not covered" >map((r</span>) =&gt; {
+        const s = <span class="cstat-no" title="statement not covered" >by[r];</span>
+<span class="cstat-no" title="statement not covered" >        if (!s) <span class="cstat-no" title="statement not covered" >return null;</span></span>
+        const { x, y } = <span class="cstat-no" title="statement not covered" >POS[r];</span>
+        const color = STATUS_COLOR[s.status];
+<span class="cstat-no" title="statement not covered" >        return (</span>
+          &lt;a key={r} href="/inspections" aria-label={`${s.host} ${STATUS_LABEL[s.status]}, 점수 ${scoreOf(s.checks)}`}&gt;
+            &lt;g className="arch-node"&gt;
+              &lt;rect x={x} y={y - 6} width="112" height="116" rx="10" fill="var(--panel-2)" stroke={color} strokeWidth="2" /&gt;
+              &lt;rect x={x} y={y - 6} width="112" height="6" rx="3" fill={color} /&gt;
+              &lt;text x={x + 56} y={y + 30} textAnchor="middle" className="arch-host"&gt;{s.host}&lt;/text&gt;
+              &lt;text x={x + 56} y={y + 48} textAnchor="middle" className="arch-sub"&gt;{DESC[r]}&lt;/text&gt;
+              &lt;text x={x + 56} y={y + 76} textAnchor="middle" className="arch-st" fill={color}&gt;
+                {GLYPH[s.status]} {STATUS_LABEL[s.status]}
+              &lt;/text&gt;
+              &lt;text x={x + 56} y={y + 96} textAnchor="middle" className="arch-sub"&gt;점수 {scoreOf(s.checks)}&lt;/text&gt;
+            &lt;/g&gt;
+          &lt;/a&gt;
+        );
+      })}
+&nbsp;
+      &lt;text x="20" y="320" className="arch-sub"&gt;Docker Compose · Rocky 9 systemd 컨테이너 3대 (web01 / app01 / db01)&lt;/text&gt;
+    &lt;/svg&gt;
+  );
+}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-16T09:49:04.593Z
+            </div>
+        <script src="../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../sorter.js"></script>
+        <script src="../block-navigation.js"></script>
+    </body>
+</html>
+    
