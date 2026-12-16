@@ -113,7 +113,7 @@ def _log_checks(runner, th):
     warn, crit = th["auth_fail"]
     tstr = "WARN %g / CRIT %g" % (warn, crit)
     rc, out = _run(runner, ["grep", "-c", "Failed password", path])
-    name = "SSH 인증 실패(24h)"
+    name = "SSH 인증 실패(누적)"
     if rc in (0, 1):
         try:
             n = int((out or "0").strip().splitlines()[0])

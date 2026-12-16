@@ -73,7 +73,7 @@
         {
           "id": "LOG-001",
           "category": "log",
-          "name": "SSH 인증 실패(24h)",
+          "name": "SSH 인증 실패(누적)",
           "status": "OK",
           "value": "5건",
           "threshold": "WARN 10 / CRIT 30",
@@ -161,7 +161,7 @@
         {
           "id": "LOG-001",
           "category": "log",
-          "name": "SSH 인증 실패(24h)",
+          "name": "SSH 인증 실패(누적)",
           "status": "OK",
           "value": "0건",
           "threshold": "WARN 10 / CRIT 30",
@@ -249,7 +249,7 @@
         {
           "id": "LOG-001",
           "category": "log",
-          "name": "SSH 인증 실패(24h)",
+          "name": "SSH 인증 실패(누적)",
           "status": "OK",
           "value": "1건",
           "threshold": "WARN 10 / CRIT 30",

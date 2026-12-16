@@ -21,8 +21,8 @@ services:
     hostname: web01
     container_name: web01
     ports:
-      - "2201:22"
-      - "8081:80"
+      - "127.0.0.1:2201:22"
+      - "127.0.0.1:8081:80"
     volumes:
       - /sys/fs/cgroup:/sys/fs/cgroup:rw
       - web01-disk:/var/lib/labdisk
@@ -33,8 +33,8 @@ services:
     hostname: app01
     container_name: app01
     ports:
-      - "2202:22"
-      - "8082:8080"
+      - "127.0.0.1:2202:22"
+      - "127.0.0.1:8082:8080"
     volumes:
       - /sys/fs/cgroup:/sys/fs/cgroup:rw
       - app01-disk:/var/lib/labdisk
@@ -45,7 +45,7 @@ services:
     hostname: db01
     container_name: db01
     ports:
-      - "2203:22"
+      - "127.0.0.1:2203:22"
     volumes:
       - /sys/fs/cgroup:/sys/fs/cgroup:rw
       - db01-disk:/var/lib/labdisk

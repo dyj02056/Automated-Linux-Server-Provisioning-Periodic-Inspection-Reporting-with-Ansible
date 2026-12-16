@@ -15,6 +15,14 @@
     group: root
     mode: "0750"
 
+- name: 백업 저장 디렉터리 생성 (root 전용 0700, 아카이브에 민감 파일 포함)
+  ansible.builtin.file:
+    path: "{{ backup_dest }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+
 - name: systemd 서비스 배포
   ansible.builtin.template:
     src: backup.service.j2

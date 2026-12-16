@@ -10,4 +10,5 @@ accounts_ops_group: ops
 accounts_pass_max_days: 90
 accounts_pass_min_days: 1
 accounts_pass_warn_age: 14
-accounts_ops_sudo_commands: "/usr/bin/systemctl status *, /usr/bin/journalctl *"
+# 와일드카드·페이저 금지: 인자를 고정해 `!sh` 탈출과 임의 옵션을 막는다
+accounts_ops_sudo_commands: "/usr/bin/systemctl --no-pager status sshd chronyd firewalld crond, /usr/bin/journalctl --no-pager -n 200 -u sshd, /usr/bin/journalctl --no-pager -n 200 -u chronyd"

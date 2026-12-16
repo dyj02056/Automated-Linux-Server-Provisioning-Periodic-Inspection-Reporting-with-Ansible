@@ -5,6 +5,6 @@ source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 fault_init "time-drift" "$@"
 fault_cancel_timeout
 fault_run systemctl start chronyd
-fault_sh "sleep 2; chronyc makestep || true"
+fault_sh "rm -f /var/tmp/fault-lab/chrony_offset"
 fault_state_clear
-fault_log "recovered: chronyd running, clock stepped via makestep"
+fault_log "recovered: chronyd running, simulated offset removed"

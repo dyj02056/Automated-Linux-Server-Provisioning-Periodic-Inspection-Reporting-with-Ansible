@@ -31,6 +31,9 @@ fault_init() {
   if [ "$DRY_RUN" -eq 0 ] && [ "${FAULT_LAB:-0}" != "1" ]; then
     fault_die "refusing to act: FAULT_LAB=1 is required (lab containers only). Use --dry-run to preview."
   fi
+  if [ "$DRY_RUN" -eq 0 ] && [ ! -e /.dockerenv ] && [ "${FAULT_ALLOW_NON_CONTAINER:-0}" != "1" ]; then
+    fault_die "refusing to act: not inside a container (/.dockerenv missing). Lab containers only."
+  fi
   if [ "$DRY_RUN" -eq 1 ]; then fault_log "[DRY-RUN] no changes will be made"; fi
   return 0
 }

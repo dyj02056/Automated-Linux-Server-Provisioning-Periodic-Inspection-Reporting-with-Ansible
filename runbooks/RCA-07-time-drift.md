@@ -1,5 +1,7 @@
 # RCA-07: 시간 동기 이탈
 
+> **랩 재현 방식**: 컨테이너는 호스트 시계를 공유하므로 `date -s`를 쓰지 않는다. `inject.sh`는 chronyd를 중지하고 `chrony.offset`의 모의값(`/var/tmp/fault-lab/chrony_offset`)을 기록한다. 실제 서버에서의 시계 이탈 진단 절차는 아래와 동일하다.
+
 - **대상**: db01
 - **심각도**: WARN
 - **트리거**: Time offset > 1s (아이템 키 `chrony.offset`)
