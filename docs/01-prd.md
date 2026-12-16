@@ -19,7 +19,7 @@ S-1은 서버 3대를 코드로 동일하게 구축하고 정기점검 리포트
 ```
 lab/            docker-compose.yml, images/rocky-systemd, lab entrypoint(LVM loop 셋업)
 ansible/        inventory, site.yml, roles: accounts ssh_hardening firewalld chrony lvm backup inspection zabbix_agent
-inspect/        inspect.py (disk/service/log 점검 -> JSON+HTML), templates, tests (unittest)
+inspector/        inspect.py (disk/service/log 점검 -> JSON+HTML), templates, tests (unittest)
 zabbix/         compose(server, web, postgres), 호스트·템플릿 자동 등록 스크립트, 트리거 정의
 faults/         10종 inject.sh / recover.sh (공통 라이브러리)
 runbooks/       RCA-01..10.md (탐지 -> 원인 분석 -> 조치 -> 재발 방지) + 타임라인
@@ -30,7 +30,7 @@ docs/img/       README용 SVG 다이어그램 (아키텍처, 점검 흐름, 장�
 ## S-1 상세
 - 서버 3대: web01, app01, db01 (역할만 다르고 공통 baseline 동일)
 - Role: accounts(관리자/운영 계정, sudo, 비번 정책), ssh_hardening(루트 로그인 금지, 키 인증, 암호 알고리즘), firewalld(기본 drop, 역할별 서비스 허용), chrony(시간 동기), lvm(VG/LV 생성·ext 마운트·확장), backup(rsync/tar + 보존 정책 + systemd timer)
-- 점검 `inspect.py`: 디스크 사용률/inode, 서비스 상태(sshd, chronyd, firewalld, crond 등), 로그(auth 실패, error 수, journal) 점검, 임계값 -> OK/WARN/CRIT, 서버별 JSON + 통합 HTML 리포트(요약 카드, 게이지, 표). 와치올식 점검 체크리스트 ID 부여.
+- 점검 `inspector`: 디스크 사용률/inode, 서비스 상태(sshd, chronyd, firewalld, crond 등), 로그(auth 실패, error 수, journal) 점검, 임계값 -> OK/WARN/CRIT, 서버별 JSON + 통합 HTML 리포트(요약 카드, 게이지, 표). 와치올식 점검 체크리스트 ID 부여.
 
 ## S-2 상세: 장애 10종
 | # | 장애 | 재현 | 탐지(Zabbix) |

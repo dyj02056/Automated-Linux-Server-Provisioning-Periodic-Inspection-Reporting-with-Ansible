@@ -3,7 +3,7 @@
 > **For agentic workers:** REQUIRED SUB-SKILL: superpowers:subagent-driven-development (또는 executing-plans). 체크박스로 추적.
 
 **Goal:** Rocky 9 서버 3대를 Ansible로 구축·점검(S-1)하고 Zabbix 기반 장애 10종 RCA 랩(S-2)을 만들어 README와 Vercel 대시보드로 시각화한다.
-**Architecture:** 데이터 계약(JSON 2종)을 중심으로 슬라이스를 분리. `inspect/`가 점검 JSON을, `faults/catalog.json`이 장애 카탈로그를 만들고 대시보드는 `dashboard/data/` 복사본을 읽는다.
+**Architecture:** 데이터 계약(JSON 2종)을 중심으로 슬라이스를 분리. `inspector/`가 점검 JSON을, `faults/catalog.json`이 장애 카탈로그를 만들고 대시보드는 `dashboard/data/` 복사본을 읽는다.
 **Tech Stack:** Ansible, Docker Compose(Rocky 9 systemd), Zabbix 7.0, Python 3 stdlib(unittest), Next.js+TS, Vitest, Playwright.
 **Spec:** docs/01-prd.md, docs/01-tech-stack.md
 
@@ -13,7 +13,7 @@
 - 한국어 문서, 코드 식별자 영어.
 
 ## 데이터 계약 (모든 태스크 공통)
-- **inspection JSON** (`inspect/sample/inspection-YYYY-MM-DD.json`, 대시보드 `dashboard/data/inspections/` 동일 복사):
+- **inspection JSON** (`inspector/sample/inspection-YYYY-MM-DD.json`, 대시보드 `dashboard/data/inspections/` 동일 복사):
   `{"run_id":str,"generated_at":ISO8601,"servers":[{"host":str,"role":"web|app|db","status":"OK|WARN|CRIT","checks":[{"id":"DSK-001","category":"disk|service|log","name":str,"status":"OK|WARN|CRIT","value":str,"threshold":str,"detail":str}]}]}`
 - **catalog** (`faults/catalog.json`, 복사본 `dashboard/data/incidents.json`): 배열, 항목
   `{"id":"01","slug":"disk-full","title":str,"severity":"WARN|CRIT","target":str,"trigger":str,"zabbix_item":str,"detect":str,"analyze":str,"fix":str,"prevent":str,"mttd_min":number,"mttr_min":number,"inject":"faults/01-disk-full/inject.sh","recover":str,"runbook":"runbooks/RCA-01-disk-full.md"}`
@@ -29,16 +29,16 @@
 ---
 
 ### Task 1: 스켈레톤과 스모크
-**Files:** Create `README.md`(임시), `Makefile`, `dashboard/`(create-next-app 대신 수동 최소 구성은 Task 6), `inspect/__init__.py`, `inspect/tests/test_smoke.py`, `.env.example`
-**Produces:** `make test`(python unittest discover), 디렉터리 구조 lab/ ansible/ inspect/ zabbix/ faults/ runbooks/ dashboard/ docs/img/
-- [ ] 스모크 테스트 `test_smoke_imports` 작성(실패 확인) -> 구조 생성 -> `python -m unittest discover -s inspect` 통과 -> 커밋
+**Files:** Create `README.md`(임시), `Makefile`, `dashboard/`(create-next-app 대신 수동 최소 구성은 Task 6), `inspector/__init__.py`, `inspector/tests/test_smoke.py`, `.env.example`
+**Produces:** `make test`(python unittest discover), 디렉터리 구조 lab/ ansible/ inspector/ zabbix/ faults/ runbooks/ dashboard/ docs/img/
+- [ ] 스모크 테스트 `test_smoke_imports` 작성(실패 확인) -> 구조 생성 -> `python -m unittest discover -s inspector` 통과 -> 커밋
 
 ### Task 2: 점검 스크립트 inspect.py
-**Files:** Create `inspect/inspect_server.py`, `inspect/render_html.py`, `inspect/templates/report.html.tpl`, `inspect/tests/test_checks.py`, `inspect/tests/test_render.py`, `inspect/sample/` 샘플 JSON 3종(날짜별 추이용)
-**Produces:** `run_checks(host:str, role:str, thresholds:dict=DEFAULTS)->dict`(서버 항목), `classify(value:float, warn:float, crit:float)->"OK|WARN|CRIT"`, `render_report(inspections:list[dict])->str`(HTML), CLI `python inspect/inspect_server.py --out dir`
+**Files:** Create `inspector/inspect_server.py`, `inspector/render_html.py`, `inspector/templates/report.html.tpl`, `inspector/tests/test_checks.py`, `inspector/tests/test_render.py`, `inspector/sample/` 샘플 JSON 3종(날짜별 추이용)
+**Produces:** `run_checks(host:str, role:str, thresholds:dict=DEFAULTS)->dict`(서버 항목), `classify(value:float, warn:float, crit:float)->"OK|WARN|CRIT"`, `render_report(inspections:list[dict])->str`(HTML), CLI `python inspector/inspect_server.py --out dir`
 - [ ] 테스트: classify 경계(79.9=OK,80=WARN,90=CRIT), 디스크 df 파싱, 서비스 inactive->CRIT, 로그 auth 실패 N회->WARN, 대상 없을 때 UNKNOWN 아닌 CRIT+detail, HTML에 서버명/상태 포함
 - [ ] 구현: df -P/-i, systemctl is-active, journalctl/`/var/log` 오류 수. subprocess 주입 가능하게(테스트용 runner 인자)
-- [ ] 샘플 JSON 생성 후 `render_report`로 `inspect/sample/report.html` 생성, 통과, 커밋
+- [ ] 샘플 JSON 생성 후 `render_report`로 `inspector/sample/report.html` 생성, 통과, 커밋
 
 ### Task 3: Ansible roles
 **Files:** Create `ansible/ansible.cfg`, `ansible/inventory/lab.yml`, `ansible/site.yml`, `ansible/roles/{accounts,ssh_hardening,firewalld,chrony,lvm,backup,inspection,zabbix_agent}/{tasks,templates,defaults,handlers}/`, `ansible/tests/test_roles.py`
