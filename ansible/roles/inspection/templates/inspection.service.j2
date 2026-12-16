@@ -5,4 +5,4 @@ Description=Periodic server inspection
 [Service]
 Type=oneshot
 WorkingDirectory={{ inspection_install_dir }}
-ExecStart=/usr/bin/python3 {{ inspection_install_dir }}/inspector/inspect_server.py --out {{ inspection_out_dir }}
+ExecStart=/usr/bin/python3 {{ inspection_install_dir }}/inspector/inspect_server.py --host {{ inventory_hostname }} --role {{ group_names | first }} --out {{ inspection_out_dir }}

@@ -129,12 +129,22 @@ def render_report(inspections):
     return head + "".join(body)
 
 
+def merge_runs(docs):
+    """같은 run_id의 서버별 JSON을 하나의 run으로 병합한다(호스트 중복은 마지막 것 우선)."""
+    merged = {}
+    for d in docs:
+        m = merged.setdefault(d["run_id"], {"run_id": d["run_id"], "generated_at": d["generated_at"], "servers": {}})
+        for s in d.get("servers", []):
+            m["servers"][s["host"]] = s
+    return [dict(m, servers=list(m["servers"].values())) for _, m in sorted(merged.items())]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--in", dest="src", required=True)
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
-    runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(Path(a.src).glob("inspection-*.json"))]
+    runs = merge_runs([json.loads(p.read_text(encoding="utf-8")) for p in sorted(Path(a.src).glob("inspection-*.json"))])
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(render_report(runs), encoding="utf-8")
