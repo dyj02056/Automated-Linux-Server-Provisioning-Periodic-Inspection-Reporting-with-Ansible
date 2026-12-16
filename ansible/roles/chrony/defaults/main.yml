@@ -1,0 +1,7 @@
+---
+chrony_sources:
+  - "0.kr.pool.ntp.org"
+  - "1.kr.pool.ntp.org"
+  - "time.cloudflare.com"
+chrony_makestep: "1.0 3"
+chrony_allow: []

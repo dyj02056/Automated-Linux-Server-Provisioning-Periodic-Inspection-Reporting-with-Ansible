@@ -1,0 +1,60 @@
+---
+- name: python3 설치
+  ansible.builtin.package:
+    name: python3
+    state: present
+
+- name: 설치/출력 디렉터리 생성
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  loop:
+    - "{{ inspection_install_dir }}"
+    - "{{ inspection_install_dir }}/inspector"
+    - "{{ inspection_out_dir }}"
+
+- name: inspector 패키지 소스 목록 확인 (컨트롤 노드)
+  ansible.builtin.find:
+    paths: "{{ inspection_src_dir }}"
+    patterns: "*.py"
+    recurse: false
+  delegate_to: localhost
+  become: false
+  register: inspection_py_files
+
+- name: inspector 모듈 배포
+  ansible.builtin.copy:
+    src: "{{ item.path }}"
+    dest: "{{ inspection_install_dir }}/inspector/{{ item.path | basename }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop: "{{ inspection_py_files.files }}"
+  loop_control:
+    label: "{{ item.path | basename }}"
+
+- name: systemd 서비스 배포
+  ansible.builtin.template:
+    src: inspection.service.j2
+    dest: /etc/systemd/system/lab-inspection.service
+    mode: "0644"
+  notify: Reload systemd
+
+- name: systemd 타이머 배포
+  ansible.builtin.template:
+    src: inspection.timer.j2
+    dest: /etc/systemd/system/lab-inspection.timer
+    mode: "0644"
+  notify: Reload systemd
+
+- name: 핸들러 즉시 실행 (daemon-reload)
+  ansible.builtin.meta: flush_handlers
+
+- name: 타이머 활성화
+  ansible.builtin.systemd:
+    name: lab-inspection.timer
+    state: started
+    enabled: true

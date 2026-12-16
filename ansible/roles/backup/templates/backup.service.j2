@@ -1,0 +1,8 @@
+# {{ ansible_managed }}
+[Unit]
+Description=Daily tar backup
+RequiresMountsFor={{ backup_dest }}
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/lab-backup.sh

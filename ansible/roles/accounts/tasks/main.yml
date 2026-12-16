@@ -1,0 +1,60 @@
+---
+- name: ops 그룹 생성
+  ansible.builtin.group:
+    name: "{{ accounts_ops_group }}"
+    state: present
+
+- name: 관리자 계정 생성 (wheel)
+  ansible.builtin.user:
+    name: "{{ item.name }}"
+    comment: "{{ item.comment }}"
+    groups: "{{ accounts_admin_group }}"
+    append: true
+    shell: /bin/bash
+    password_lock: true
+  loop: "{{ accounts_admin_users }}"
+
+- name: 운영 계정 생성 (ops)
+  ansible.builtin.user:
+    name: "{{ item.name }}"
+    comment: "{{ item.comment }}"
+    groups: "{{ accounts_ops_group }}"
+    append: true
+    shell: /bin/bash
+    password_lock: true
+  loop: "{{ accounts_ops_users }}"
+
+- name: SSH 공개키 등록 (키가 지정된 계정만)
+  ansible.posix.authorized_key:
+    user: "{{ item.name }}"
+    key: "{{ item.ssh_key }}"
+    state: present
+  loop: "{{ accounts_admin_users + accounts_ops_users }}"
+  when: item.ssh_key | length > 0
+
+- name: sudoers.d 설정 (visudo 검증 후 배포)
+  ansible.builtin.template:
+    src: sudoers_ops.j2
+    dest: /etc/sudoers.d/10-lab-accounts
+    owner: root
+    group: root
+    mode: "0440"
+    validate: /usr/sbin/visudo -cf %s
+
+- name: 비밀번호 에이징 정책 (login.defs)
+  ansible.builtin.lineinfile:
+    path: /etc/login.defs
+    regexp: "^{{ item.key }}\\s"
+    line: "{{ item.key }}   {{ item.value }}"
+  loop:
+    - { key: PASS_MAX_DAYS, value: "{{ accounts_pass_max_days }}" }
+    - { key: PASS_MIN_DAYS, value: "{{ accounts_pass_min_days }}" }
+    - { key: PASS_WARN_AGE, value: "{{ accounts_pass_warn_age }}" }
+
+- name: 기존 계정에 비밀번호 에이징 적용
+  ansible.builtin.command: >
+    chage -M {{ accounts_pass_max_days }} -m {{ accounts_pass_min_days }}
+    -W {{ accounts_pass_warn_age }} {{ item.name }}
+  loop: "{{ accounts_admin_users + accounts_ops_users }}"
+  register: accounts_chage
+  changed_when: false

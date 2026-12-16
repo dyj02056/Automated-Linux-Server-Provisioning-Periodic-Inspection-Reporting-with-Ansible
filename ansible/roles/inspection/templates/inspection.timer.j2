@@ -1,0 +1,10 @@
+# {{ ansible_managed }}
+[Unit]
+Description=Periodic server inspection timer
+
+[Timer]
+OnCalendar={{ inspection_schedule }}
+Persistent=true
+
+[Install]
+WantedBy=timers.target

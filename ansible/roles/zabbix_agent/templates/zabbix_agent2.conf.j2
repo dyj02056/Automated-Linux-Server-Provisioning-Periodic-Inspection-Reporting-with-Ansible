@@ -1,0 +1,9 @@
+# {{ ansible_managed }}
+Server={{ zabbix_server }}
+ServerActive={{ zabbix_server }}
+Hostname={{ zabbix_agent_hostname }}
+PidFile=/run/zabbix/zabbix_agent2.pid
+LogFile=/var/log/zabbix/zabbix_agent2.log
+LogFileSize=5
+ControlSocket=/run/zabbix/agent.sock
+Include=/etc/zabbix/zabbix_agent2.d/*.conf

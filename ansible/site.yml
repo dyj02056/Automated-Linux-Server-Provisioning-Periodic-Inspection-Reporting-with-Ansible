@@ -1,0 +1,22 @@
+---
+# 모든 서버에 공통 기준선(baseline)을 적용하고, 역할별 firewalld 서비스는 group_vars로 분기한다.
+- name: Baseline provisioning (web/app/db)
+  hosts: web:app:db
+  become: true
+  roles:
+    - role: accounts
+      tags: [accounts]
+    - role: ssh_hardening
+      tags: [ssh]
+    - role: firewalld
+      tags: [firewall]
+    - role: chrony
+      tags: [chrony]
+    - role: lvm
+      tags: [lvm]
+    - role: backup
+      tags: [backup]
+    - role: inspection
+      tags: [inspection]
+    - role: zabbix_agent
+      tags: [zabbix]

@@ -1,0 +1,12 @@
+# {{ ansible_managed }}
+{% for s in chrony_sources %}
+pool {{ s }} iburst
+{% endfor %}
+driftfile /var/lib/chrony/drift
+makestep {{ chrony_makestep }}
+rtcsync
+keyfile /etc/chrony.keys
+logdir /var/log/chrony
+{% for a in chrony_allow %}
+allow {{ a }}
+{% endfor %}

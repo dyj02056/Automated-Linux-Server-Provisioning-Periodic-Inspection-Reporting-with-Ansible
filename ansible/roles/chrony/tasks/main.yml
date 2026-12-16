@@ -1,0 +1,20 @@
+---
+- name: chrony 설치
+  ansible.builtin.package:
+    name: chrony
+    state: present
+
+- name: chrony.conf 배포
+  ansible.builtin.template:
+    src: chrony.conf.j2
+    dest: /etc/chrony.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart chronyd
+
+- name: chronyd 시작 및 활성화
+  ansible.builtin.service:
+    name: chronyd
+    state: started
+    enabled: true

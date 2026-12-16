@@ -1,0 +1,4 @@
+---
+- name: Set default zone
+  ansible.builtin.command: firewall-cmd --set-default-zone={{ firewalld_default_zone }}
+  changed_when: true

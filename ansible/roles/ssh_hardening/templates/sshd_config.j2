@@ -1,0 +1,29 @@
+# {{ ansible_managed }}
+Port {{ sshd_port }}
+Protocol 2
+HostKey /etc/ssh/ssh_host_ed25519_key
+HostKey /etc/ssh/ssh_host_rsa_key
+
+# 인증
+PermitRootLogin no
+PasswordAuthentication no
+PermitEmptyPasswords no
+ChallengeResponseAuthentication no
+PubkeyAuthentication yes
+MaxAuthTries {{ sshd_max_auth_tries }}
+LoginGraceTime {{ sshd_login_grace_time }}
+AllowGroups {{ sshd_allow_groups | join(' ') }}
+
+# 암호 스위트
+Ciphers {{ sshd_ciphers }}
+MACs {{ sshd_macs }}
+KexAlgorithms {{ sshd_kex }}
+
+# 세션
+ClientAliveInterval {{ sshd_client_alive_interval }}
+ClientAliveCountMax {{ sshd_client_alive_count_max }}
+X11Forwarding no
+AllowTcpForwarding no
+UsePAM yes
+Banner /etc/issue.net
+Subsystem sftp /usr/libexec/openssh/sftp-server

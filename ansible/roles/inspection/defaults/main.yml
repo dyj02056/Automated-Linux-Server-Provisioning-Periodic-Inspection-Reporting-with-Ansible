@@ -1,0 +1,6 @@
+---
+inspection_install_dir: /opt/lab-inspector
+inspection_out_dir: /var/lib/inspection
+inspection_schedule: "Mon *-*-* 06:00:00"
+# 저장소의 inspector 패키지 (이 role 기준 ../../../inspector)
+inspection_src_dir: "{{ role_path }}/../../../inspector"
